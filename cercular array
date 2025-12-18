@@ -1,0 +1,141 @@
+import java.util.Scanner;
+
+class cerculararray{
+    private int[] queue;
+    private int front, rear, count, size;
+
+    public cerculararray(int size) {
+        this.size = size;
+        queue = new int[size];
+        front = 0;
+        rear = -1;
+        count = 0;
+    }
+
+    // COUNT
+    public int count() {
+        return count;
+    }
+
+    // CHECK EMPTY
+    public boolean isEmpty() {
+        return count == 0;
+    }
+
+    // CHECK DUPLICATE
+    private boolean isDuplicate(int value) {
+        for (int i = 0; i < count; i++) {
+            int index = (front + i) % size;
+            if (queue[index] == value) return true;
+        }
+        return false;
+    }
+
+    // ENQUEUE
+    public void enqueue(int value) {
+        if (count == size) {
+            System.out.println("Queue is Full!");
+            return;
+        }
+        if (isDuplicate(value)) {
+            System.out.println("Duplicate value not allowed!");
+            return;
+        }
+        rear = (rear + 1) % size;
+        queue[rear] = value;
+        count++;
+        System.out.println(value + " added. Front: " + front + ", Rear: " + rear);
+    }
+
+    // DEQUEUE
+    public void dequeue() {
+        if (isEmpty()) {
+            System.out.println("Queue is Empty!");
+            return;
+        }
+        int removed = queue[front];
+        front = (front + 1) % size;
+        count--;
+        System.out.println(removed + " removed. Front: " + front + ", Rear: " + rear);
+    }
+
+    // DISPLAY
+    public void display() {
+        if (isEmpty()) {
+            System.out.println("Queue is Empty!");
+            return;
+        }
+        System.out.print("Queue elements: ");
+        for (int i = 0; i < count; i++) {
+            int index = (front + i) % size;
+            System.out.print(queue[index] + " ");
+        }
+        System.out.println("\nFront: " + front + ", Rear: " + rear + ", Count: " + count);
+    }
+
+    // SEARCH
+    public void search(int value) {
+        if (isEmpty()) {
+            System.out.println("Queue is Empty!");
+            return;
+        }
+        for (int i = 0; i < count; i++) {
+            int index = (front + i) % size;
+            if (queue[index] == value) {
+                System.out.println(value + " found at position " + ((index - front + size) % size + 1));
+                return;
+            }
+        }
+        System.out.println(value + " not found in queue.");
+    }
+}
+
+public class cerculararray{
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter queue size: ");
+        int n = sc.nextInt();
+
+        Cerculararray queue = new Circulararray(n);
+        boolean exit = false;
+
+        while (!exit) {
+            System.out.println("\n--- Circular Queue Menu ---");
+            System.out.println("1. Add (Enqueue)");
+            System.out.println("2. Remove (Dequeue)");
+            System.out.println("3. Display Queue");
+            System.out.println("4. Search");
+            System.out.println("5. Exit");
+            System.out.print("Choose an option: ");
+            int choice = sc.nextInt();
+
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter value to add: ");
+                    int val = sc.nextInt();
+                    queue.enqueue(val);
+                    break;
+                case 2:
+                    queue.dequeue();
+                    break;
+                case 3:
+                    queue.display();
+                    break;
+                case 4:
+                    System.out.print("Enter value to search: ");
+                    int searchVal = sc.nextInt();
+                    queue.search(searchVal);
+                    break;
+                case 5:
+                    exit = true;
+                    System.out.println("Exiting...");
+                    break;
+                default:
+                    System.out.println("Invalid option! Try again.");
+            }
+        }
+
+        sc.close();
+    }
+}
